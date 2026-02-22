@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoeless - Shoes & Clothing Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/shoeless logo.jpg" alt="Shoeless Logo">
+        </div>
+        <nav class="nav-links">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('feature')">Feature</button>
+            <button onclick="showPage('products')">Products</button>
+            <button onclick="showPage('contact')">Contact Us</button>
+            <button onclick="showPage('history')">Orders</button>
+        </nav>
+        <div class="cart-icon">
+            <button onclick="showPage('cart')">
+                <img src="images/cart2.jpg" alt="Cart">
+                <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="page active hero">
+            <div class="hero-images">
+                <img src="images/shoeless_bg_3.jpg" alt="Model 1">
+                <img src="images/shoeless_bg_2.jpg" alt="Model 2">
+                <img src="images/shoeless_bg_1.jpg" alt="Model 3">
+            </div>
+            <div class="hero-text">
+                <h1>DISCOVER QUALITY GOODS<br>WITHOUT LIMITATION</h1>
+                <button onclick="showPage('products')" class="shop-btn">Shop Now</button>
+            </div>
+        </section>
+
+        <section id="feature" class="page">
+            <div class="hero-feature"></div>
+
+            <div class="why-shop">
+                <h2>Why Choose Shoeless?</h2>
+                <p>
+                    We believe style should be accessible and limitless. That’s why Shoeless offers fashionable and functional pieces at affordable prices. 
+                    Whether it’s streetwear or sportswear, you’ll always find the perfect fit.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h3>Free Shipping</h3>
+                    <p>Get your orders delivered fast with free nationwide shipping.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-shirt"></i>
+                    <h3>Quality Materials</h3>
+                    <p>All our clothing and footwear are crafted with premium, durable fabrics.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>Trendy Styles</h3>
+                    <p>Stay updated with the latest fashion trends designed for everyday wear.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-lock"></i>
+                    <h3>Secure Checkout</h3>
+                    <p>Enjoy peace of mind with our safe and reliable payment process.</p>
+                </div>
+            </div>
+        </section> 
+
+        <section id="products" class="page">
+            <h2 class="page-title">Our Products</h2>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/samba_red.webp" alt="Product 1">
+                    <h3>adidas Lifestyle Samba OG Shoes Unisex White IG1025</h3>
+                    <p class="price">₱6,800</p>
+                    <select class="size-select" id="size-1">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Lifestyle Samba OG Shoes Unisex White IG1025', 6800, 'size-1')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_tenniswhite.webp" alt="Product 2">
+                    <h3>adidas Tennis & Lifestyle Grand Court</h3>
+                    <p class="price">₱4,000</p>
+                    <select class="size-select" id="size-2">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Tennis & Lifestyle Grand Court', 4000, 'size-2')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_duramo.webp" alt="Product 3">
+                    <h3>adidas Running Duramo 10 Shoes Women White HP2388</h3>
+                    <p class="price">₱3,800</p>
+                    <select class="size-select" id="size-3">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Running Duramo 10 Shoes Women White HP2388', 3800, 'size-3')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_campusgreen.webp" alt="Product 4">
+                    <h3>adidas Lifestyle Campus 00s Shoes Unisex Green</h3>
+                    <p class="price">₱5,500</p>
+                    <select class="size-select" id="size-4">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Lifestyle Campus 00s Shoes Unisex Green', 5500, 'size-4')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_advantage.webp" alt="Product 5">
+                    <h3>adidas Lifestyle Advantage Shoes Men White GZ5299</h3>
+                    <p class="price">₱4,000</p>
+                    <select class="size-select" id="size-5">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Lifestyle Advantage Shoes Men White GZ5299', 4000, 'size-5')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_manchester.webp" alt="Product 6">
+                    <h3>adidas Football Manchester United 24/25 Away Jersey Men Blue IU1390</h3>
+                    <p class="price">₱3,800</p>
+                    <select class="size-select" id="size-6">
+                        <option value="">Select Size</option>
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra large</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Football Manchester United 24/25 Away Jersey Men Blue IU1390', 3800, 'size-6')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_football.webp" alt="Product 7">
+                    <h3>adidas Football Team Icon 23 Jersey Men Blue HR2632</h3>
+                    <p class="price">₱1,500</p>
+                    <select class="size-select" id="size-7">
+                        <option value="">Select Size</option>
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra large</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Football Team Icon 23 Jersey Men Blue HR2632', 1500, 'size-7')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_pink.webp" alt="Product 8">
+                    <h3>adidas Football Inter Miami CF Originals Short Sleeve Tee Men Pink JI6908</h3>
+                    <p class="price">₱2,800</p>
+                    <select class="size-select" id="size-8">
+                        <option value="">Select Size</option>
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra large</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Football Inter Miami CF Originals Short Sleeve Tee Men Pink JI6908', 2800, 'size-8')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_kids.webp" alt="Product 9">
+                    <h3>adidas Football Manchester United 24/25 Third Jersey Kids Unisex White IY7804</h3>
+                    <p class="price">₱3,300</p>
+                    <select class="size-select" id="size-9">
+                        <option value="">Select Size</option>
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra large</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Football Manchester United 24/25 Third Jersey Kids Unisex White IY7804', 3300, 'size-9')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/adidas_red.webp" alt="Product 10">
+                    <h3>adidas Football Tiro 25 Competition Training Jersey Men Red JI6488</h3>
+                    <p class="price">₱1,800</p>
+                    <select class="size-select" id="size-10">
+                        <option value="">Select Size</option>
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra large</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('adidas Football Tiro 25 Competition Training Jersey Men Red JI6488', 1800, 'size-10')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/converse_low.webp" alt="Product 11">
+                    <h3>Converse Chuck 70 OX Unisex Sneakers - Black</h3>
+                    <p class="price">₱4,300</p>
+                    <select class="size-select" id="size-11">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Converse Chuck 70 OX Unisex Sneakers - Black', 4300, 'size-11')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/converse_high.webp" alt="Product 12">
+                    <h3>Converse CHUCK 70 HI Unisex Sneakers - Black</h3>
+                    <p class="price">₱4,500</p>
+                    <select class="size-select" id="size-12">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Converse CHUCK 70 HI Unisex Sneakers - Black', 4500, 'size-12')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/vans.webp" alt="Product 13">
+                    <h3>Vans Sk8-Low Black/True White Suede Sneakers For Unisex</h3>
+                    <p class="price">₱4,500</p>
+                    <select class="size-select" id="size-13">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Vans Sk8-Low Black/True White Suede Sneakers For Unisex', 4500, 'size-13')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/vans_black.webp" alt="Product 14">
+                    <h3>Vans Authentic Black Canvas Sneakers For Unisex</h3>
+                    <p class="price">₱3,698</p>
+                    <select class="size-select" id="size-14">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Vans Authentic Black Canvas Sneakers For Unisex', 3698, 'size-14')">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="images/vans_knu.webp" alt="Product 15">
+                    <h3>Vans Knu Skool Black/True White For Unisex</h3>
+                    <p class="price">₱5,998</p>
+                    <select class="size-select" id="size-15">
+                        <option value="">Select Size</option>
+                        <option value="US 7">US 7</option>
+                        <option value="US 8">US 8</option>
+                        <option value="US 9">US 9</option>
+                        <option value="US 10">US 10</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Vans Knu Skool Black/True White For Unisex', 5998, 'size-15')">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <main class="main-content-wrapper">
+            <section id="cart" class="page">
+                <h2>Your Cart</h2>
+                <div id="cart-items"></div>
+                <p id="cart-total"></p>
+                <button id="checkout-btn" style="display:none;" onclick="showPage('checkout')">Proceed to Checkout</button>
+            </section>
+
+            <section id="checkout" class="page">
+                <div class="checkout-container">
+                    <h2>Checkout</h2>
+                    <div id="checkout-summary"></div>
+                    <form id="checkout-form">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                        <input type="text" name="contact" placeholder="Contact Number" required>
+                        <input type="text" name="address" placeholder="Address" required>
+                        <select name="payment" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="COD">Cash on Delivery</option>
+                            <option value="Card">Credit/Debit Card</option>
+                        </select>
+                        <button type="button" class="add-btn" onclick="placeOrder()">Place Order</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <section id="orderComplete" class="page">
+            <h2>Order Complete</h2>
+            <div id="order-details"></div>
+        </section>
+
+
+        <section id="history" class="page">
+            <h2>Order History</h2>
+            <div id="order-history-list">
+                <p>Your past orders will appear here...</p>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="contact-banner">
+                <h1>Get In Touch With Us</h1>
+                <p>We’d love to hear from you! Reach out for any inquiries, feedback, or support.</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Contact Information</h2>
+                    <p><strong>Email:</strong> support@shoeless.com</p>
+                    <p><strong>Phone:</strong> +63 912 345 6789</p>
+                    <p><strong>Address:</strong> Angeles City, Philippines</p>
+                </div>
+                <form class="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="text" name="subject" placeholder="Subject" required>
+                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/shoeless logo.jpg" alt="Shoeless Logo">
+                <p>Less is more. Discover quality goods without limitation.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('feature')">Feature</a></li>
+                    <li><a href="#" onclick="showPage('products')">Products</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+                    <li><a href="#" onclick="showPage('history')">Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/sl1balibago" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/shoeless.ph/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/search?q=shoeless&t=1758429467008" target="_blank"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shoeless. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
